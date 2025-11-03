@@ -1,0 +1,16 @@
+package com.cenyol.mybatisplus.test.service;
+
+import com.cenyol.mybatisplus.test.entity.User;
+import com.baomidou.mybatisplus.extension.service.IService;
+
+/**
+ * <p>
+ *  服务类
+ * </p>
+ *
+ * @author Cenyol
+ * @since 2025-11-03
+ */
+public interface IUserService extends IService<User> {
+
+}

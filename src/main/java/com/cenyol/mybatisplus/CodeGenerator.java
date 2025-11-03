@@ -29,6 +29,10 @@ public class CodeGenerator {
     private final static String BASE_PACKAGE = "com.cenyol.mybatisplus";
 
     public static void main(String[] args) {
+
+        String moduleName = "userManagement";
+        String tableNames = "user,class";
+
         // 代码生成器
         AutoGenerator mpg = new AutoGenerator();
 
@@ -46,7 +50,7 @@ public class CodeGenerator {
 
         // 包配置
         PackageConfig pc = new PackageConfig();
-        pc.setModuleName(scanner("模块名"));
+        pc.setModuleName(moduleName);
         pc.setParent(BASE_PACKAGE);
         mpg.setPackageInfo(pc);
 
@@ -91,7 +95,7 @@ public class CodeGenerator {
         strategy.setRestControllerStyle(true);
         // 公共父类
         strategy.setSuperControllerClass( BASE_PACKAGE + ".common.controller.CurdController");
-        strategy.setInclude(scanner("表名，多个英文逗号分割").split(","));
+        strategy.setInclude(tableNames.split(","));
         strategy.setControllerMappingHyphenStyle(true);
         strategy.setTablePrefix(pc.getModuleName() + "_");
         mpg.setStrategy(strategy);
